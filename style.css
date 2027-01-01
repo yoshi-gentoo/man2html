@@ -1,0 +1,276 @@
+:root {
+  --ink: #222;
+  --muted: #555;
+  --rule: #ccc;
+  --gentoo-purple: #54487a;
+  --link: #44366f;
+  --code-bg: #f3f1f6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 0 2rem;
+  width: min(1200px, calc(100% - 4rem));
+  margin: 1.5rem 0 2rem 2rem;
+  background: #fff;
+  color: var(--ink);
+  font: 16px/1.55 Arial, Helvetica, sans-serif;
+}
+
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: #241942;
+}
+
+/* Header: all cells stay left-aligned and may wrap */
+table.head {
+  display: block;
+  grid-column: 1 / -1;
+  grid-row: 1;
+  width: 100%;
+  margin: 0 0 1.5rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 2px solid var(--gentoo-purple);
+  border-collapse: collapse;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+table.head tbody,
+table.head tr {
+  display: block;
+}
+
+table.head tr {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+
+table.head td,
+td.head-vol,
+td.head-rtitle {
+  width: auto;
+  padding: 0;
+  text-align: left;
+  vertical-align: top;
+}
+
+td.head-vol {
+  color: var(--muted);
+}
+
+/* Manual-page content */
+.manual-text {
+  grid-column: 1;
+  grid-row: 2;
+  width: 100%;
+}
+
+.manual-text h1.Sh {
+  margin: 1.6rem 0 0.55rem;
+  padding-bottom: 0.2rem;
+  border-bottom: 1px solid var(--rule);
+  color: var(--gentoo-purple);
+  font: 700 1rem/1.4 Arial, Helvetica, sans-serif;
+}
+
+.manual-text h1.Sh a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.manual-text h1.Sh a:hover {
+  text-decoration: underline;
+}
+
+.Pp {
+  margin: 0.5rem 0 0.9rem;
+}
+
+.Nd,
+.Bf,
+.Op {
+  display: inline;
+}
+
+.Pa,
+.Ad {
+  font-style: italic;
+}
+
+.Ms,
+code.Nm,
+.Fl,
+.Cm,
+.Ic,
+code.In,
+.Fd,
+.Fn,
+.Cd {
+  font-weight: 700;
+}
+
+code,
+pre {
+  font-family: "Courier New", Courier, monospace;
+}
+
+code {
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+}
+
+code.Nm,
+code.In,
+.Fl,
+.Cm,
+.Ic,
+.Fd,
+.Fn,
+.Cd {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Options and other definition lists */
+dl.Bl-tag {
+  margin: 0.6rem 0 1rem;
+}
+
+dl.Bl-tag dt {
+  margin-top: 0.55rem;
+  font-weight: 700;
+}
+
+dl.Bl-tag dd {
+  margin: 0 0 0.55rem 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.Bl-diag > dt {
+  font-weight: 700;
+}
+
+/* Preformatted text */
+.manual-text pre {
+  max-width: 100%;
+  margin: 0.6rem 0 1rem;
+  padding: 0.65rem 0.8rem;
+  overflow-x: auto;
+  background: var(--code-bg);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Right-side man-page links */
+.man-sidebar {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: start;
+  padding: 0.8rem;
+  border: 1px solid var(--rule);
+  border-top: 2px solid var(--gentoo-purple);
+  background: var(--code-bg);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.man-sidebar h2 {
+  margin: 0 0 0.5rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--rule);
+  color: var(--gentoo-purple);
+  font: 700 1rem/1.4 Arial, Helvetica, sans-serif;
+}
+
+.man-sidebar ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.man-sidebar li {
+  display: inline;
+}
+
+.man-sidebar li + li::before {
+  content: " · ";
+  color: var(--muted);
+}
+
+/* Footer */
+table.foot {
+  display: block;
+  grid-column: 1 / -1;
+  grid-row: 3;
+  width: 100%;
+  margin-top: 1.5rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--rule);
+  border-collapse: collapse;
+  color: var(--muted);
+  font: 0.8rem/1.4 Arial, Helvetica, sans-serif;
+}
+
+table.foot tbody,
+table.foot tr {
+  display: block;
+}
+
+table.foot tr {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+
+table.foot td,
+td.foot-os {
+  padding: 0;
+  text-align: left;
+  vertical-align: top;
+}
+
+/* Stack the sidebar below the manual on narrower screens */
+@media (max-width: 800px) {
+  body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    width: calc(100% - 2rem);
+    margin: 1rem 0 1.5rem 1rem;
+    font-size: 15px;
+  }
+
+  table.head {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .manual-text {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .man-sidebar {
+    grid-column: 1;
+    grid-row: 3;
+    margin-top: 1rem;
+  }
+
+  table.foot {
+    grid-column: 1;
+    grid-row: 4;
+  }
+}

@@ -13,24 +13,34 @@ for file in ./man/*; do
 
     name=${file##*/}
 
-    mandoc -T html -O style=style4.css "$file" > "$out_dir/$name.html" || exit 1
+    mandoc -T html "$file" > "$out_dir/$name.html" || exit 1
 
     printf 'created %s\n' "$out_dir/$name.html"
 
-    awk -v insert_file="insert.txt" '
+    tmp="$out_dir/$name.html.tmp"
+
+    awk -v insert_file="insert.txt" -v css_file="style.css" '
     /<table/ { last = NR }
     { lines[NR] = $0 }
     END {
         for (i = 1; i <= NR; i++) {
+            if (tolower(lines[i]) ~ /<\/head[[:space:]]*>/) {
+                print "  <style>"
+                while ((getline css < css_file) > 0)
+                    print css
+                close(css_file)
+                print "  </style>"
+            }
+
             if (i == last) {
                 while ((getline added < insert_file) > 0)
                     print added
                 close(insert_file)
             }
+
             print lines[i]
         }
-    }' "$out_dir/$name.html" > tmp.html.tmp &&
-        mv tmp.html.tmp "$out_dir/$name.html"
-
+    }' "$out_dir/$name.html" > "$tmp" &&
+        mv "$tmp" "$out_dir/$name.html"
 
 done
