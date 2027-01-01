@@ -15,8 +15,8 @@ body {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 240px;
   gap: 0 2rem;
-  width: min(1200px, calc(100% - 4rem));
-  margin: 1.5rem 0 2rem 2rem;
+  width: calc(100% - 2rem);
+  margin: 1.5rem 1rem 2rem;
   background: #fff;
   color: var(--ink);
   font: 16px/1.55 Arial, Helvetica, sans-serif;
@@ -185,7 +185,6 @@ dl.Bl-tag dd {
   border-top: 2px solid var(--gentoo-purple);
   background: var(--code-bg);
   overflow-wrap: anywhere;
-  cursor: pointer;
 }
 
 .man-sidebar h2 {
@@ -209,6 +208,10 @@ dl.Bl-tag dd {
 .man-sidebar li + li::before {
   content: " · ";
   color: var(--muted);
+}
+
+.man-sidebar a {
+  cursor: pointer;
 }
 
 /* Footer */
@@ -249,7 +252,7 @@ td.foot-os {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
     width: calc(100% - 2rem);
-    margin: 1rem 0 1.5rem 1rem;
+    margin: 1rem 1rem 1.5rem;
     font-size: 15px;
   }
 
