@@ -1,0 +1,22 @@
+<aside class="man-sidebar">
+  <h2><a href="https://yoshi-gentoo.github.io/gentoosucks/">HOME</a></h2>
+  <ul>
+    <li><a href="https://yoshi-gentoo.github.io/gentoosucks/manpages/color.map.5">color.map.5</a></li>
+    <li><a href="https://yoshi-gentoo.github.io/gentoosucks/manpages/dispatch-conf.1">dispatch-conf.1</a></li>
+    <li><a href="https://yoshi-gentoo.github.io/gentoosucks/manpages/ebuild.1">ebuild.1</a></li>
+    <li><a href="https://yoshi-gentoo.github.io/gentoosucks/manpages/ebuild.5">ebuild.5</a></li>
+    <li><a href="https://yoshi-gentoo.github.io/gentoosucks/manpages/egencache.1">egencache.1</a></li>
+    <li><a href="https://yoshi-gentoo.github.io/gentoosucks/manpages/emaint.1">emaint.1</a></li>
+    <li><a href="https://yoshi-gentoo.github.io/gentoosucks/manpages/emerge.1">emerge.1</a></li>
+    <li><a href="https://yoshi-gentoo.github.io/gentoosucks/manpages/emirrordist.1">emirrordist.1</a></li>
+    <li><a href="https://yoshi-gentoo.github.io/gentoosucks/manpages/env-update.1">env-update.1</a></li>
+    <li><a href="https://yoshi-gentoo.github.io/gentoosucks/manpages/etc-update.1">etc-update.1</a></li>
+    <li><a href="https://yoshi-gentoo.github.io/gentoosucks/manpages/fixpackages.1">fixpackages.1</a></li>
+    <li><a href="https://yoshi-gentoo.github.io/gentoosucks/manpages/glsa-check.1">glsa-check.1</a></li>
+    <li><a href="https://yoshi-gentoo.github.io/gentoosucks/manpages/make.conf.5">make.conf.5</a></li>
+    <li><a href="https://yoshi-gentoo.github.io/gentoosucks/manpages/meson.build">meson.build</a></li>
+    <li><a href="https://yoshi-gentoo.github.io/gentoosucks/manpages/portage.5">portage.5</a></li>
+    <li><a href="https://yoshi-gentoo.github.io/gentoosucks/manpages/quickpkg.1">quickpkg.1</a></li>
+    <li><a href="https://yoshi-gentoo.github.io/gentoosucks/manpages/xpak.5">xpak.5</a></li>
+  </ul>
+</aside>
